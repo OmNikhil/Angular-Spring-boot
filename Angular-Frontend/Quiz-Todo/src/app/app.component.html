@@ -1,0 +1,89 @@
+<div class="quiz-container">
+  
+  <h1>{{ title }}</h1>
+
+
+@if (!isstartquiz) {
+  <div class="quiz-start">
+    <button (click)="startquiz()">Start</button>
+  </div>
+
+}
+
+ @if (isstartquiz) {
+  <div >
+    <!-- @if (!showResults) {} -->
+
+    <div class="question">
+      <p>
+        Q. {{ currenQuestionIndex + 1 }}: 
+        {{ questions[currenQuestionIndex].question }}
+      </p>
+
+      <ul>
+        <li>
+          @for (option1 of questions[currenQuestionIndex].options; track $index) { 
+            <label>
+              <input type="radio" name="answer" [value]="$index"
+              [(ngModel)]="useranswer[currenQuestionIndex]">
+            </label>
+          }
+        </li>
+      </ul>
+      
+      <div class="controls">
+          <button (click)="backquiz()">Back</button>
+          <button (click)="nextquiz()">Next</button>
+          <button (click)="startquiz()">Submit</button>
+        </div>
+    
+    </div>
+  </div>
+
+
+  
+  <div >
+    @if (showResults) {
+      <h2>Quiz Completed!</h2>
+
+    <p>Your Score: {{ scoreValue }} / {{ questions.length }}</p>
+
+    @if (!isAnswer) {
+      <div class="a">
+        <button (click)="ShowAnswer()">Show Answe Tabler</button>
+      </div>
+    }
+
+    @if (isAnswer) {
+      <table width="85%" border="1p intitial">
+        <thead>
+          <tr>
+            <th>Q.No:</th>
+            <th>Questions</th>
+            <th>Answer</th>
+            <th>UserAnswers</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of questions; track $index) {  
+          <tr>
+            <td>Q. {{ $index+ 1 }}</td>
+            <td>{{item.question}}</td>
+            <td>{{ item.options[item.answer] }}</td>
+            <td [style.color]="item.answer == useranswer[$index] ? 'green' : 'red'">
+              {{ item.options[useranswer[$index]] || 'No Answer' }}
+            </td>
+          </tr>
+          }        
+        </tbody>
+      </table>
+    }
+
+    <div class="b">
+      <button (click)="startQuiz()">Restart Quiz</button>
+    </div>
+    }
+  </div>
+ }
+</div>
+

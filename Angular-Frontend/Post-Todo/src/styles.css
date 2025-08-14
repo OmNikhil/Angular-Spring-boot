@@ -1,0 +1,40 @@
+/* You can add global styles to this file, and also import other style files */
+.card {
+  max-width: 600px;
+  margin: 30px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.card-header,
+.top-row {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.card-image img,
+.image-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.title-box h2,
+.card-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.description {
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #555;
+}

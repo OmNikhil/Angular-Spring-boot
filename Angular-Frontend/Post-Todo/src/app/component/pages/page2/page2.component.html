@@ -1,0 +1,14 @@
+  <div class="card">
+    <div class="card-header">
+      <h2 class="title">{{ title }}</h2>
+      <!-- <span class="date">{{ date }}</span> -->
+    </div>
+    <div class="card-image">
+      <img [src]="imageUrl" alt="Post Image">
+    </div>
+    <div class="card-description" >
+    <p (click)="goToPage3()" style="cursor:pointer;">{{ description }}</p>
+     
+    </div>
+  </div>
+  

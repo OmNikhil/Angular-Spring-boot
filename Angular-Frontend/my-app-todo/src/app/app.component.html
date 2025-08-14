@@ -1,0 +1,30 @@
+<div class="todo-app">
+  <h1>Todo App</h1>
+
+  <div class="input-entry-group">
+    <input class="input-control" type="text" placeholder="Enter task" [(ngModel)]="todo">
+    <button class="btn-control" (click)="add()">Add</button>
+  </div>
+
+  <div class="output-entry-group">
+    <ul class="todo-list">
+      @for (item of ListOfTodo; track $index) {
+        <li class="todo-item">
+        <span class="task-test">{{item.todo}}</span>
+        <div class="btn-action-group">
+          <button class="btn" (click)="update($index)">Update</button>
+          <button class="btn" (click)="delete($index)">Delete</button>
+        </div>
+      </li>
+      }
+
+    </ul>
+
+    <div class="btn-global-actions-group">
+      <button class="btn" (click)="deleteAll()">Delete All</button>
+      <button class="btn" (click)="exit()">Exit</button>
+    </div>
+
+
+  </div>
+</div>
